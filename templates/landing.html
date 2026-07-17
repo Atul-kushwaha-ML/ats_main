@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block body %}
+    <nav class="bg-white border-b border-slate-200 py-4 px-6 sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🎯</span>
+                <span class="text-xl font-extrabold text-blue-600 tracking-tight">ATS.AI</span>
+            </div>
+            <a href="{{ url_for('analyzer') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-lg text-sm shadow-md hover:shadow-lg transition duration-200">
+                Launch App
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="container mx-auto px-6 py-20 text-center">
+            <div class="max-w-3xl mx-auto">
+                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Next-Gen Resume Scanner</span>
+                <h1 class="text-5xl md:text-6xl font-black text-slate-900 mt-6 tracking-tight leading-tight">
+                    Beat the Recruiting Bots with <span class="text-blue-600">Smart AI Analysis</span>
+                </h1>
+                <p class="text-lg text-slate-600 mt-6 leading-relaxed">
+                    Our advanced ATS analyzer scans your resume, highlights critical missing skills, and delivers a precise match score directly to your screen with real-time updates.
+                </p>
+                <div class="mt-10 flex justify-center gap-4">
+                    <a href="{{ url_for('analyzer') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-8 py-4 rounded-xl text-md shadow-lg hover:shadow-xl transition duration-200">
+                        Scan Your Resume Now 🚀
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="bg-white border-t border-b border-slate-100 py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-xl mx-auto mb-16">
+                    <h2 class="text-3xl font-extrabold text-slate-900">Packed with High-Tech Features</h2>
+                    <p class="text-slate-500 mt-2">Built with industry-standard evaluation algorithms actually used by modern recruiters and enterprise ATS systems.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-md transition duration-200">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-xl mb-6">📄</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Multi-Format Parser</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Extract raw, clean text from PDF and Word (.docx) files in a single click, completely eliminating manual copy-pasting or layout distortion.</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-md transition duration-200">
+                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-xl mb-6">🧠</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Full-Text Semantic Analysis</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">By analyzing the whole text holistically, the system checks context, project depths, and timeline progression without missing any details.</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-md transition duration-200">
+                        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-xl mb-6">🔒</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">No-Database Architecture</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Privacy first! Your resume is processed purely in-memory. Files are permanently flushed from server storage instantly after the analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 text-xs border-t border-slate-800">
+        &copy; 2026 AI ATS Resume Analyzer. All Rights Reserved. Fully Private & Sandbox Protected.
+    </footer>
+{% endblock %}

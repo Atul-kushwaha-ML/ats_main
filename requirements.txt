@@ -1,0 +1,6 @@
+Flask
+groq
+python-dotenv
+pymupdf
+python-docx
+gunicorn

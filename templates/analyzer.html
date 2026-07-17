@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block body %}
+    <nav class="bg-blue-600 p-4 text-white shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">🎯 AI ATS Resume Analyzer</h1>
+            <a href="{{ url_for('index') }}" class="text-sm bg-blue-700 hover:bg-blue-800 font-semibold px-3 py-1.5 rounded transition duration-200">
+                ← Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6 flex-grow">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="p-4 mb-4 rounded text-white {% if category == 'success' %}bg-green-500{% else %}bg-red-500{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Left Panel -->
+            <div class="md:col-span-1 bg-white p-6 rounded-lg shadow-md h-fit">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">🆕 Analyze New Resume</h3>
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Upload Resume (PDF/DOCX)</label>
+                        <input type="file" name="resume" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Job Description</label>
+                        <textarea name="job_description" rows="8" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Paste Job Description here..." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-md text-sm">Analyze Resume</button>
+                </form>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="md:col-span-2 bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">📊 Analysis Report</h3>
+                {% if not result %}
+                    <div class="flex flex-col items-center justify-center h-80 text-gray-400">
+                        <svg class="w-20 h-20 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <p class="text-sm font-medium">Please upload a resume and job description on the left to start the AI analysis.</p>
+                    </div>
+                {% else %}
+                    <div class="border p-6 rounded-lg bg-gray-50 leading-relaxed shadow-sm">
+                        <div class="flex justify-between items-center mb-4 border-b pb-2">
+                            <h4 class="font-bold text-blue-600 text-lg">✨ AI Scanner Analysis Results</h4>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-md text-center">
+                                <span class="block text-xs uppercase font-bold text-blue-600">ATS Score</span>
+                                <span class="text-2xl font-black">{{ result.ats_score }}</span>
+                            </div>
+                            <div class="bg-green-100 text-green-800 px-4 py-2 rounded-md text-center">
+                                <span class="block text-xs uppercase font-bold text-green-600">Match Percentage</span>
+                                <span class="text-2xl font-black">{{ result.match_percentage }}%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-5 text-sm">
+                            <strong class="text-gray-800 block text-base mb-1">Executive Summary:</strong>
+                            <p class="text-gray-700 leading-relaxed bg-white p-3 rounded border">{{ result.summary }}</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                            <div class="bg-white p-4 rounded border">
+                                <strong class="text-green-700 block text-sm mb-2">✅ Matched Skills:</strong>
+                                <div class="flex flex-wrap gap-1.5">
+                                    {% if result.matched_skills %}
+                                        {% for skill in result.matched_skills %}
+                                            <span class="bg-green-50 text-green-700 px-2.5 py-0.5 rounded text-xs font-semibold">{{ skill }}</span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-gray-400 italic text-xs">No matching skills found.</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded border">
+                                <strong class="text-red-700 block text-sm mb-2">❌ Missing Skills:</strong>
+                                <div class="flex flex-wrap gap-1.5">
+                                    {% if result.missing_skills %}
+                                        {% for skill in result.missing_skills %}
+                                            <span class="bg-red-50 text-red-700 px-2.5 py-0.5 rounded text-xs font-semibold">{{ skill }}</span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-green-600 italic text-xs">No critical missing skills! Perfect match!</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                            <div class="bg-white p-4 rounded border">
+                                <strong class="text-gray-800 block text-sm mb-1.5">💪 Strengths:</strong>
+                                <ul class="list-disc list-inside text-gray-700 text-xs space-y-1">
+                                    {% for strength in result.strengths %}
+                                        <li>{{ strength }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded border">
+                                <strong class="text-gray-800 block text-sm mb-1.5">⚠️ Weaknesses:</strong>
+                                <ul class="list-disc list-inside text-gray-700 text-xs space-y-1">
+                                    {% for weakness in result.weaknesses %}
+                                        <li>{{ weakness }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 p-4 rounded border border-yellow-200">
+                            <strong class="text-yellow-800 block text-sm mb-1.5">📈 Actionable Improvements:</strong>
+                            <ul class="list-disc list-inside text-gray-800 text-xs space-y-1">
+                                {% for improvement in result.improvements %}
+                                    <li>{{ improvement }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 text-xs border-t border-slate-800">
+        &copy; 2026 AI ATS Resume Analyzer. All Rights Reserved. Fully Private & Sandbox Protected.
+    </footer>
+{% endblock %}
